@@ -59,7 +59,7 @@ function renderTeam(){
 
     team.forEach(function(pokemon, index){
         const card = document.createElement("div");
-        card.className = "bg-slate-800 rounded-xl p-4";
+        card.className = "bg-white text-black rounded-2xl p-4 border-4 border-red-600 shadow-lg hover:-translate-y-1 transition";
 
         card.innerHTML =
         '<img src="' + pokemon.img + '" class="w-20 mx-auto">'+
