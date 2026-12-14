@@ -19,4 +19,10 @@ current = {
         return t.type.name;
     }).join(" / ")
 };
+document.getElementById("message").textContent = "";
+document.getElementById("result-img").src = current.img;
+document.getElementById("result-name").textContent = current.name;
+document.getElementById("result-types").textContent = current.types;
+document.getElementById("result").classList.remove("hidden");
 }
+document.getElementById("search-btn").addEventListener("click",searchPokemon);
