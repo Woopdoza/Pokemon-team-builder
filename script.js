@@ -1,3 +1,17 @@
+const typeColors = {
+    normal: "bg-stone-400", fire: "bg-orange-500", water: "bg-blue-500",
+    grass: "bg-green-500", electric: "bg-yellow-400", ice: "bg-cyan-300",
+    fighting: "bg-red-700", poison: "bg-purple-500", ground: "bg-amber-600",
+    flying: "bg-indigo-300", psychic: "bg-pink-500", bug: "bg-lime-500",
+    rock: "bg-yellow-700", ghost: "bg-violet-700", dragon: "bg-indigo-600",
+    dark: "bg-stone-700", steel: "bg-slate-400", fairy: "bg-pink-300"
+};
+function typeBadges(types){
+    return types.split(" / ").map(function (t) {
+        return '<span class="' + typeColors[t] + ' text-white text-xs font-bold uppercase px-2 py-1 rounded-full mx-1">' + t + '</span>';
+    }).join("");
+}
+
 let current = null;
 async function searchPokemon() {
 const name = document.getElementById("search").value.toLowerCase().trim();
@@ -22,7 +36,7 @@ current = {
 document.getElementById("message").textContent = "";
 document.getElementById("result-img").src = current.img;
 document.getElementById("result-name").textContent = current.name;
-document.getElementById("result-types").textContent = current.types;
+document.getElementById("result-types").innerHTML = typeBadges(current.types);
 document.getElementById("result").classList.remove("hidden");
 }
 document.getElementById("search-btn").addEventListener("click",searchPokemon);
@@ -50,7 +64,7 @@ function renderTeam(){
         card.innerHTML =
         '<img src="' + pokemon.img + '" class="w-20 mx-auto">'+
         '<p class="font-bold capitalize">' + pokemon.name + '</p>' +
-        '<p class ="text-sm text-slate-400">' + pokemon.types + '</p>';
+        '<div class ="mt-1">' + typeBadges(pokemon.types) + '</div>'
 
         const removeBtn = document.createElement("button");
         removeBtn.textContent = "Remove";
