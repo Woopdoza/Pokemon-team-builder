@@ -39,8 +39,42 @@ function rateTeam(){
             if(!allTypes.includes(t)) allTypes.push(t);
         });
     });
+ const weakCount = {};
+ team.forEach(function (p) {
+    const myWeaknesses = [];
+    p.types.split(" / ").forEach(function (t) {
+        weaknesses[t].forEach(function (w) {
+            if(!myWeaknesses.includes(w)) myWeaknesses.push(w);
+        });
+    });
+    myWeaknesses.forEach(function (w) {
+        weakCount[w] = (weakCount[w] || 0) + 1;
+    });
+ });
+    const problems = Object.keys(weakCount).filter(function (w) {
+        return weakCount[w] >= 3;
+    });
+    let score = 40 + allTypes.length * 6 + team.length * 3 - problems.length * 12;
+    score = Math.max(0, Math.min(100, score));
 
+    let grade = "F";
+    if(score >= 90) grade ="S";
+    else if (score >= 75) grade = "A";
+    else if (score >= 60) grade = "B";
+    else if(score >= 45) grade = "C";
+    else if(score >= 30) grade = "D";
+
+    let html = '<p class="text-3xl font-bold">Rating: ' + grade + ' (' + score + '/100)</p>';
+    html += '<p class="mt-2">Types covered: ' + typeBadges(allTypes.join(" / ")) + '</p>';
     
+    if(problems.length > 0){
+        html += '<p class="mt-2 text-yellow-300">⚠️ BIG WEAKNESSES: ' +  typeBadges(problems.join(" / ")) + '</p>';
+    }
+    else{
+        html += '<p class="mt-2 text-green-300">✅ NO BIG SHARED WEAKNESSES!</p>';
+    }
+    box.innerHTML = html;
+    box.classList.remove("hidden");
 }
 function typeBadges(types){
     return types.split(" / ").map(function (t) {
@@ -199,6 +233,7 @@ function renderTeam(){
         teamDiv.appendChild(card);
     });
     document.getElementById("team-count").textContent = team.length;
+    rateTeam();
     localStorage.setItem("team", JSON.stringify(team));
 }
 
