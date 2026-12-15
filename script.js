@@ -39,7 +39,6 @@ if(!responce.ok){
 const data = await responce.json();
 
 current = {
-    name:data.name,
     name: data.name,
     shiny: data.sprites.front_shiny,
     img: data.sprites.front_default,
@@ -76,7 +75,7 @@ function renderTeam(){
         card.className = "bg-white text-black rounded-2xl p-4 border-4 border-red-600 shadow-lg hover:-translate-y-1 transition";
 
         card.innerHTML =
-        '<img src="' + pokemon.img + '" class="w-20 mx-auto">'+
+        '<img src="'+(showShiny ? pokemon.shiny : pokemon.img) + '" class ="w-20 mx-auto">'+
         '<p class="font-bold capitalize">' + pokemon.name + '</p>' +
         '<div class ="mt-1">' + typeBadges(pokemon.types) + '</div>'
 
@@ -95,3 +94,4 @@ function renderTeam(){
 }
 
 document.getElementById("add-btn").addEventListener("click", addToTeam);
+document.getElementById("shiny-btn").addEventListener("click", toggleShiny);
