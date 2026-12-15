@@ -11,6 +11,18 @@ function typeBadges(types){
         return '<span class="' + typeColors[t] + ' text-white text-xs font-bold uppercase px-2 py-1 rounded-full mx-1">' + t + '</span>';
     }).join("");
 }
+let showShiny = false;
+
+function toggleShiny(){
+    showShiny = !showShiny;
+    document.getElementById("shiny-btn").textContent = showShiny ? "✨ Shiny: ON" :
+    "✨ Shiny: OFF";
+    renderTeam();
+    if(current){
+        document.getElementById("result-img").src = showShiny ? current.shiny : current.img;
+    }
+}
+
 
 let current = null;
 async function searchPokemon() {
@@ -27,14 +39,16 @@ if(!responce.ok){
 const data = await responce.json();
 
 current = {
+    name:data.name,
     name: data.name,
+    shiny: data.sprites.front_shiny,
     img: data.sprites.front_default,
     types: data.types.map(function(t){
         return t.type.name;
     }).join(" / ")
 };
 document.getElementById("message").textContent = "";
-document.getElementById("result-img").src = current.img;
+document.getElementById("result-img").src = showShiny ? current.shiny : current.img;
 document.getElementById("result-name").textContent = current.name;
 document.getElementById("result-types").innerHTML = typeBadges(current.types);
 document.getElementById("result").classList.remove("hidden");
