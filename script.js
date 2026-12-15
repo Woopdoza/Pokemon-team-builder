@@ -22,17 +22,52 @@ function toggleShiny(){
         document.getElementById("result-img").src = showShiny ? current.shiny : current.img;
     }
 }
-
+let allNames =[];
+async function loadNames() {
+    const response = await
+    fetch("https://pokeapi.co/api/v2/pokemon?limit=1025");
+    const data = await response.json();
+    allNames = data.results.map(function (p){
+        return p.name;
+    });
+    const list = document.getElementById("poke-list");
+    allNames.forEach(function (name){
+        const option = document.createElement("option");
+        option.value = name;
+        list.appendChild(option);
+    });
+}
+loadNames();
 
 let current = null;
 async function searchPokemon() {
 const name = document.getElementById("search").value.toLowerCase().trim();
 if( name === "") return; 
-
-const responce = await 
+const message = document.getElementById("message");
+message.innerHTML = "";
+const responce = await
 fetch("https://pokeapi.co/api/v2/pokemon/" + name);
 if(!responce.ok){
-    document.getElementById("message").textContent = "Couldn't find the one";
+    const close = allNames.filter(function (n){
+        return n.startsWith(name.slice(0,3));
+    }).slice(0,3);
+    if(close.length > 0){
+        message.textContent = "Couldnt find that one. Did you mean: ";
+        close.forEach(function(suggestion){
+            const btn = document.createElement("button");
+            btn.textContent = suggestion;
+            btn.className = "bg-yellow-300 text-black font-bold capitalize px-3 py-1 rounded-full mx-1 mt-2";
+
+            btn.addEventListener("click", function(){
+                document.getElementById("search").value=suggestion;
+                searchPokemon();
+            });
+            message.appendChild(btn);
+        });
+    }
+    else{
+        document.getElementById("message").textContent = "Couldnt find that one :(";
+    }
     document.getElementById("result").classList.add("hidden");
     return;
 }
