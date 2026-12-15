@@ -6,12 +6,12 @@
     <title>Pokemon Team Builder</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class ="bg-gradient-to-b from-red-600 to-red-800 text-white p-10 text-center min0h0screen">
+<body class = "bg-gradient-to-b from-red-600 to-red-800 text-white p-10 text-center min-h-screen">
     <div class="w-24 h-24 mx-auto rounded-full overflow-hidden border-4 border-black relative shadow-xl">
         <div class ="h-1/2 bg-red-600"></div>
         <div class="h-1/2 bg-white"></div>
-        <div class="absolute top-1/2 left-0 w-full h-2 bg-block -translate- y-1/2"></div>
-        <div class="absolute top-1/2 left-1/2 w-8 h-8 bg-white border-4 border-black rounded-full -translate-x-1.2 -translate-y-1/2"></div>
+        <div class="absolute top-1/2 left-0 w-full h-2 bg-black -translate-y-1/2"></div>
+        <div class="absolute top-1/2 left-1/2 w-8 h-8 bg-white border-4 border-black rounded-full -translate-x-1/2 -translate-y-1/2"></div>
 
     </div>
 
@@ -30,8 +30,21 @@
         <button id="add-btn" class="bg-green-500 font-bold px-6 py-2 rounded-lg mt-4">Add to team</button>
 
     </div>
-
-    <p id="message" class="mt-4 text-red-400"></p>
+     <p id="message" class="mt-4 text-yellow-300"></p>
+<h2 class="text-2xl font-bold mt-10">Catalog</h2>
+    <select id="catalog-gen" class="text-black px-4 py-2 rounded-lg mt-4">
+        <option value="1-151">Gen 1 (Kanto)</option>
+        <option value="152-251">Gen 2 (Johto)</option>
+        <option value="252-386">Gen 3 (Hoenn)</option>
+        <option value="387-493">Gen 4 (Sinnoh)</option>
+        <option value="494-649">Gen 5 (Unova)</option>
+        <option value="650-721">Gen 6 (Kalos)</option>
+        <option value="722-809">Gen 7 (Alola)</option>
+        <option value="810-905">Gen 8 (Galar)</option>
+        <option value="906-1025">Gen 9 (Paldea)</option>
+    </select>
+<div id="catalog" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2 max-w-4xl mx-auto mt-4"></div>
+    
 
     <h2 class="text-2xl font-bold mt-10">My Team (<span id="team-count">0</span>/6)</h2>
     <div id="team" class="grid grid-cols-3 gap-4 max-w-2xl mx-auto mt-4"></div>
