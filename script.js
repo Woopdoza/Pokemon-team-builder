@@ -6,6 +6,42 @@ const typeColors = {
     rock: "bg-yellow-700", ghost: "bg-violet-700", dragon: "bg-indigo-600",
     dark: "bg-stone-700", steel: "bg-slate-400", fairy: "bg-pink-300"
 };
+const weaknesses = {
+    normal: ["fighting"],
+    fire: ["water", "ground", "rock"],
+    water: ["electric", "grass"],
+    grass: ["fire", "ice", "poison", "flying", "bug"],
+    electric: ["ground"],
+    ice: ["fire", "fighting", "rock", "steel"],
+    fighting: ["flying", "psychic", "fairy"],
+    poison: ["ground", "psychic"],
+    ground: ["water", "grass", "ice"],
+    flying: ["electric", "ice", "rock"],
+    psychic: ["bug", "ghost", "dark"],
+    bug: ["fire", "flying", "rock"],
+    rock: ["water", "grass", "fighting", "ground", "steel"],
+    ghost: ["ghost", "dark"],
+    dragon: ["ice", "dragon", "fairy"],
+    dark: ["fighting", "bug", "fairy"],
+    steel: ["fire", "fighting", "ground"],
+    fairy: ["poison", "steel"]
+};
+function rateTeam(){
+    const box = document.getElementById("rating");
+
+    if(team.length === 0){
+        box.classList.add("hidden");
+        return;
+    }
+    const allTypes = [];
+    team.forEach(function (p) {
+        p.types.split(" / ").forEach(function (t) {
+            if(!allTypes.includes(t)) allTypes.push(t);
+        });
+    });
+
+    
+}
 function typeBadges(types){
     return types.split(" / ").map(function (t) {
         return '<span class="' + typeColors[t] + ' text-white text-xs font-bold uppercase px-2 py-1 rounded-full mx-1">' + t + '</span>';
