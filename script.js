@@ -119,7 +119,7 @@ document.getElementById("result").classList.remove("hidden");
 }
 document.getElementById("search-btn").addEventListener("click",searchPokemon);
 
-let team = [];
+let team = JSON.parse(localStorage.getItem("team")) || [];
 
 function addToTeam(){
     if(current === null) return;
@@ -163,6 +163,7 @@ function renderTeam(){
         teamDiv.appendChild(card);
     });
     document.getElementById("team-count").textContent = team.length;
+    localStorage.setItem("team", JSON.stringify(team));
 }
 
 document.getElementById("add-btn").addEventListener("click", addToTeam);
@@ -173,3 +174,4 @@ document.getElementById("search").addEventListener("keydown", function (event){
         searchPokemon();
     }
 });
+renderTeam();
