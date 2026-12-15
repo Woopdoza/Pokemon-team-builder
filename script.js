@@ -22,6 +22,8 @@ function toggleShiny(){
         document.getElementById("result-img").src = showShiny ? current.shiny : current.img;
     }
 }
+
+
 let allNames =[];
 async function loadNames() {
     const response = await
@@ -36,6 +38,34 @@ async function loadNames() {
         option.value = name;
         list.appendChild(option);
     });
+    renderCatalog();
+}
+function renderCatalog(){
+    const range = document.getElementById("catalog-gen").value.split("-");
+    const min = Number(range[0]);
+    const max = Number(range[1]);
+
+    const catalog = document.getElementById("catalog");
+    catalog.innerHTML = "";
+
+    for(let id = min; id <= max; id++){
+        const name = allNames[id -1];
+        const tile = document.createElement("button");
+        tile.className = "bg-white/10 hover:bg-white/30 rounded-lg p-1 transition";
+        tile.innerHTML = '<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' + id + '.png" loading="lazy" class="w-16 mx-auto">' +
+        '<p class="text-xs capitalize truncate">' + name + '</p>';
+        tile.addEventListener("click", async function(event){
+            document.getElementById("search").value = name;
+            await searchPokemon();
+            if(event.shiftKey){
+                addToTeam();
+            }
+            else{
+                 window.scrollTo({top: 0, behavior: "smooth"});
+            }
+        });
+        catalog.appendChild(tile);
+    }
 }
 loadNames();
 
@@ -98,6 +128,13 @@ function addToTeam(){
         document.getElementById("message").textContent = "Your team in full! (max 6)";
         return;
     }
+    const alreadyOnTeam = team.some(function(p){
+        return p.name === current.name;
+    });
+    if(alreadyOnTeam){
+        document.getElementById("message").textContent = current.name + " is already on your team !! :p";
+        return;
+    }
     team.push(current);
     renderTeam();
 }
@@ -130,3 +167,9 @@ function renderTeam(){
 
 document.getElementById("add-btn").addEventListener("click", addToTeam);
 document.getElementById("shiny-btn").addEventListener("click", toggleShiny);
+document.getElementById("catalog-gen").addEventListener("change", renderCatalog);
+document.getElementById("search").addEventListener("keydown", function (event){
+    if(event.key ==="Enter"){
+        searchPokemon();
+    }
+});
